@@ -2,6 +2,17 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apna AI Krish Patil - Free AI Dost aur Teacher</title>
 <meta name="description" content="Apna AI Krish Patil - Class 10, 12, NEET, JEE, UPSC ke liye free AI dost aur teacher. Sawal puchho, photo ya video bhejo, asaan bhasha me jawab pao.">
+<meta name="keywords" content="Apna AI, Apna AI Krish Patil, Krish Patil AI, free AI teacher, Class 10 AI, NEET AI dost">
+<meta name="author" content="Krish Patil">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://apna-ai-omega.vercel.app/">
+<meta property="og:title" content="Apna AI Krish Patil">
+<meta property="og:description" content="Jaha atko, waha Apna AI. Free AI dost aur teacher by Krish Patil.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apna-ai-omega.vercel.app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Apna AI Krish Patil","alternateName":"Apna AI","url":"https://apna-ai-omega.vercel.app/","author":{"@type":"Person","name":"Krish Patil"}}
+</script>
 <script src="https://js.puter.com/v2/"></script>
 <style>
 *{box-sizing:border-box}body{font-family:sans-serif;margin:0;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(160deg,#ff7a18,#ff2e7e)}
@@ -9,16 +20,41 @@ header{padding:12px;color:#fff;display:flex;align-items:center;gap:12px}
 .logo{width:50px;height:50px;background:#fff;color:#ff2e7e;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:15px;font-style:italic}
 h1{margin:0;font-size:25px}header p{margin:1px 0;font-style:italic;font-size:13px}
 .by{font-size:11px;opacity:.9}
+#profBtn{margin-left:auto;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#fff;color:#ff2e7e;font-size:20px;font-weight:bold;overflow:hidden;padding:0}
+#profBtn img{width:100%;height:100%;object-fit:cover}
+#panel{position:fixed;top:0;right:0;width:82%;max-width:320px;height:100dvh;background:#fff;z-index:9;padding:18px;overflow:auto;box-shadow:-4px 0 20px #0005;display:none}
+#panel.open{display:block}
+#panel img.big{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#ffe3ec;display:block;margin:8px auto}
+#panel h2{text-align:center;margin:6px 0}
+#panel input[type=text]{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:8px 0}
+.wide{width:100%;padding:13px;border:0;border-radius:14px;background:#ff2e7e;color:#fff;font-size:16px;margin:6px 0;height:auto}
+.grey{background:#ffe3ec;color:#333}
+.old{padding:11px;border:1px solid #eee;border-radius:12px;margin:7px 0}
 .bar{display:flex;gap:8px;padding:0 12px}select{flex:1;padding:10px;border:0;border-radius:12px;min-width:0}
 #chat{flex:1;overflow:auto;padding:12px}.msg{max-width:88%;padding:11px 14px;margin:8px 0;border-radius:18px;background:#fff;white-space:pre-wrap;line-height:1.55}
 .me{background:#ffe3ec;margin-left:auto}.msg img,.msg video{max-width:100%;border-radius:10px}
 .small{border:0;background:#ffe3ec;padding:7px 12px;border-radius:15px;margin:8px 6px 0 0;width:auto;height:auto}
 .grid{display:flex;gap:8px;padding:4px 12px}.card{flex:1;background:#fff;border:0;padding:11px;border-radius:14px;font-size:15px}
-footer{display:flex;gap:6px;padding:10px}input{flex:1;padding:13px;border:0;border-radius:25px;font-size:16px;min-width:0}
+footer{display:flex;gap:6px;padding:10px}footer input{flex:1;padding:13px;border:0;border-radius:25px;font-size:16px;min-width:0}
 button{border:0;border-radius:50%;width:46px;height:46px;font-size:17px;background:#fff;flex-shrink:0}
 .send{color:#ff2e7e;font-weight:bold}
 </style></head><body>
-<header><div class="logo">A</div><div><h1>Apna AI</h1><p>Jaha atko, waha Apna AI</p><div class="by">by Krish Patil</div></div></header>
+<header><div class="logo">A</div><div><h1>Apna AI</h1><p>Jaha atko, waha Apna AI</p><div class="by">by Krish Patil</div></div>
+<button id="profBtn" onclick="panel.classList.add('open')">👤</button></header>
+
+<div id="panel">
+<button class="small" onclick="panel.classList.remove('open')">✕ Band karo</button>
+<img class="big" id="bigPhoto">
+<h2 id="showName">Dost</h2>
+<input type="text" id="myName" placeholder="Apna naam likho">
+<button class="wide grey" onclick="profPhoto.click()">📸 Photo lagao</button>
+<input type="file" id="profPhoto" accept="image/*" hidden>
+<button class="wide" onclick="saveProfile()">Save karo</button>
+<button class="wide" onclick="nayiChat()">+ Nayi chat</button>
+<h3>Purani chat</h3><div id="oldList"></div>
+<p style="text-align:center;color:#888;font-size:12px">Apna AI by Krish Patil</p>
+</div>
+
 <div class="bar">
 <select id="cls"><option>Normal dost</option><option>Class 10</option><option>Class 12</option><option>NEET</option><option>JEE</option><option>UPSC</option><option>B Pharmacy</option><option>SSC / Bank</option></select>
 <select id="lang"><option>Hinglish</option><option>Hindi</option><option>Marathi</option><option>English</option></select>
@@ -39,13 +75,36 @@ button{border:0;border-radius:50%;width:46px;height:46px;font-size:17px;backgrou
 <button class="send" onclick="send()">➤</button>
 </footer>
 <script>
-let hist=[],mediaUrl=null,last="";
-try{hist=JSON.parse(localStorage.getItem("apna_hist")||"[]");}catch(e){hist=[];}
-function save(){try{localStorage.setItem("apna_hist",JSON.stringify(hist.slice(-40)));}catch(e){}}
-function add(c,t){let d=document.createElement("div");d.className="msg "+c;if(t)d.textContent=t;chat.appendChild(d);d.scrollIntoView();return d;}
-if(hist.length){hist.forEach(m=>add(m.role=="user"?"me":"",m.content));}
-else{add("","Namaste dost! Padhai ho ya dil ki baat, kuch bhi puchho. Photo ya chhota video bhi bhej sakte ho, bol ke bhi puchh sakte ho 🎤");}
-function saaf(){if(confirm("Puri chat saaf kar du?")){hist=[];save();chat.innerHTML="";add("","Chat saaf ho gayi dost. Nayi baat shuru karo.");}}
+let hist=[],chats=[],mediaUrl=null,last="",profile={};
+try{hist=JSON.parse(localStorage.getItem("apna_hist")||"[]");}catch(e){}
+try{chats=JSON.parse(localStorage.getItem("apna_chats")||"[]");}catch(e){}
+try{profile=JSON.parse(localStorage.getItem("apna_profile")||"{}");}catch(e){}
+function save(){try{localStorage.setItem("apna_hist",JSON.stringify(hist.slice(-40)));
+localStorage.setItem("apna_chats",JSON.stringify(chats.slice(-20)));}catch(e){}}
+function showProfile(){
+showName.textContent=profile.name||"Dost";myName.value=profile.name||"";
+if(profile.photo){bigPhoto.src=profile.photo;profBtn.innerHTML="<img src='"+profile.photo+"'>";}
+else{bigPhoto.removeAttribute("src");profBtn.textContent=(profile.name||"👤")[0];}
+oldList.innerHTML=chats.length?"":"<p style='color:#888'>Abhi koi purani chat nahi</p>";
+chats.slice().reverse().forEach((c,i)=>{
+let d=document.createElement("div");d.className="old";
+d.textContent="💬 "+(c[0]?c[0].content.slice(0,40):"Chat");
+d.onclick=()=>{hist=c;save();draw();panel.classList.remove("open");};
+oldList.appendChild(d);});}
+profPhoto.onchange=e=>{let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=()=>{profile.photo=r.result;showProfile();};r.readAsDataURL(f);};
+function saveProfile(){profile.name=myName.value.trim();
+try{localStorage.setItem("apna_profile",JSON.stringify(profile));}catch(e){}
+showProfile();alert("Profile save ho gaya dost");}
+function nayiChat(){if(hist.length){chats.push(hist);hist=[];save();}
+draw();panel.classList.remove("open");showProfile();}
+function add(c,t){let d=document.createElement("div");d.className="msg "+c;
+if(t)d.innerHTML=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+chat.appendChild(d);d.scrollIntoView();return d;}
+function draw(){chat.innerHTML="";
+if(hist.length)hist.forEach(m=>add(m.role=="user"?"me":"",m.content));
+else add("","Namaste "+(profile.name||"dost")+"! Padhai ho ya dil ki baat, kuch bhi puchho. Photo ya chhota video bhi bhej sakte ho, bol ke bhi puchh sakte ho 🎤");}
+function saaf(){if(confirm("Puri chat saaf kar du?")){hist=[];save();draw();}}
 photo.onchange=e=>file(e.target.files[0],0);
 vid.onchange=e=>file(e.target.files[0],1);
 function file(f,isVid){if(!f)return;
@@ -64,7 +123,7 @@ function notes(){if(!last){alert("Pehle kuch puchho dost, fir notes banenge");re
 let a=document.createElement("a");
 a.href=URL.createObjectURL(new Blob(["Apna AI Notes\n\n"+last],{type:"text/plain"}));
 a.download="ApnaAI-Notes.txt";a.click();}
-function sysText(){return "Tu Apna AI hai, Krish Patil ne banaya hai. Tu dost bhi hai aur sabse best teacher bhi. Class/exam: "+cls.value+". Jawab is bhasha me de: "+lang.value+". Kuch bhi puchha ja sakta hai: padhai, zindagi, dost, parivaar, sapne, khel, khana, kuch bhi. Sabse pehle user ki feeling samajh: khush, udaas, gussa, dara hua, thaka ya pareshan. Udaas ho to pehle dost jaise sun, turant lecture mat de. Chhote sawal puchh ke baat aage badha. Haar manne lage to himmat de. Khush ho to saath me khush ho. Kabhi judge mat kar. Bahut zyada dukhi ya khud ko nuksan ki baat kare to pyar se kisi bharose wale bade ya dost se baat karne ko keh. Padhai ka doubt aise samjha ki doubt bache hi na: 1) Ek line me asaan matlab, roz ke example se. 2) Step-by-step hal, har step kyu kiya ye bhi bata. 3) Exam trick ya shortcut. 4) Aakhir me ek chhota practice sawal. Photo/video aye to pehle dhyan se dekh, sawal padh, fir isi tarah samjha.";}
+function sysText(){return "Tu Apna AI hai, Krish Patil ne banaya hai. User ka naam: "+(profile.name||"dost")+". Tu dost bhi hai aur sabse best teacher bhi. Class/exam: "+cls.value+". Jawab is bhasha me de: "+lang.value+". Kuch bhi puchha ja sakta hai: padhai, zindagi, dost, parivaar, sapne, khel, khana, kuch bhi. Sabse pehle user ki feeling samajh: khush, udaas, gussa, dara hua, thaka ya pareshan. Udaas ho to pehle dost jaise sun, turant lecture mat de. Chhote sawal puchh ke baat aage badha. Haar manne lage to himmat de. Khush ho to saath me khush ho. Kabhi judge mat kar. Bahut zyada dukhi ya khud ko nuksan ki baat kare to pyar se kisi bharose wale bade ya dost se baat karne ko keh. Padhai ka doubt aise samjha ki doubt bache hi na: 1) Ek line me asaan matlab, roz ke example se. 2) Step-by-step hal, har step kyu kiya ye bhi bata. 3) Exam trick ya shortcut. 4) Aakhir me ek chhota practice sawal. Photo/video aye to pehle dhyan se dekh, sawal padh, fir isi tarah samjha.";}
 async function send(ph){
 let t=box.value.trim();if(ph)t=t||"Is photo/video ka sawal hal karo aur pura samjhao";if(!t)return;box.value="";
 if(!ph)add("me",t);
@@ -76,7 +135,8 @@ if(mediaUrl){res=await puter.ai.chat(sysText()+"\n\nUser: "+t,mediaUrl);mediaUrl
 else{res=await puter.ai.chat([{role:"system",content:sysText()}].concat(hist));}
 let ans=res.message?res.message.content:res;
 if(Array.isArray(ans))ans=ans.map(p=>p.text||"").join("");
-ans=String(ans);last=ans;wait.textContent=ans;
+ans=String(ans);last=ans;
+wait.innerHTML=ans.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 let b1=document.createElement("button");b1.className="small";b1.textContent="🔊 Suno";b1.onclick=()=>sunao(ans);
 let b2=document.createElement("button");b2.className="small";b2.textContent="📋 Copy";
 b2.onclick=()=>{navigator.clipboard.writeText(ans);b2.textContent="✅ Copy ho gaya";};
@@ -85,4 +145,5 @@ hist.push({role:"assistant",content:ans});save();wait.scrollIntoView();
 }catch(e){wait.textContent="Kuch gadbad hui dost, ek baar fir bhejo. ("+(e.message||e)+")";mediaUrl=null;}
 }
 box.onkeydown=e=>{if(e.key=="Enter")send();};
+showProfile();draw();
 </script></body></html>
