@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#ff7a00,#ff2e63);color:#111}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#ff7a00,#ff2e63)}
 header{display:flex;align-items:center;gap:12px;padding:14px 16px 8px;color:#fff}
 .logo{width:58px;height:58px;background:#fff;border-radius:16px;display:grid;place-items:center;font-size:34px;font-weight:800;font-style:italic;color:#ff2e63}
 h1{margin:0;font-size:30px}
@@ -116,7 +116,7 @@ async function ask(parts){
     let j=await r.json();
     let ans='';
     if(j.candidates && j.candidates[0] && j.candidates[0].content){
-      ans=j.candidates[0].content.parts.map(function(p){return p.text||'';}).join('');
+      ans=j.candidates[0].content.parts.map(function(p){ return p.text||''; }).join('');
     }
     if(!ans){ ans='Galti: '+((j.error && j.error.message) || 'jawab nahi aaya'); }
     t.textContent=ans;
@@ -142,11 +142,52 @@ document.getElementById('photo').onchange=function(e){
   d.innerHTML='<img src="'+URL.createObjectURL(f)+'">';
   let rd=new FileReader();
   rd.onload=function(){
-    let data=rd.result.split(',')[1];
-    ask([{text:'Ise dekh ke samjha do'},{inlineData:{mimeType:f.type,data:data}}]);
+    let photoData=rd.result.split(',')[1];
+    let part={inlineData:{mimeType:f.type}};
+    part.inlineData.data=photoData;
+    ask([{text:'Ise dekh ke samjha do'}, part]);
   };
   rd.readAsDataURL(f);
   e.target.value='';
 };
 function mic(){
-  let R=window.SpeechRecognition||window.webkit
+  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){ add('Is browser me bolne wala feature nahi hai.','ai'); return; }
+  let r=new R();
+  r.lang='hi-IN';
+  r.onresult=function(e){ inp.value=e.results[0][0].transcript; send(); };
+  r.start();
+}
+let cv=document.getElementById('cv');
+let ctx=cv.getContext('2d');
+let drawing=false;
+let penColor='#ffffff';
+function openBoard(){
+  let b=document.getElementById('board');
+  b.style.display='flex';
+  cv.width=cv.clientWidth;
+  cv.height=cv.clientHeight;
+  ctx.fillStyle='#123524';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.lineCap='round';
+  ctx.lineWidth=5;
+}
+function closeBoard(){ document.getElementById('board').style.display='none'; }
+function clearBoard(){ ctx.fillStyle='#123524'; ctx.fillRect(0,0,cv.width,cv.height); }
+function pos(e){ let r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+cv.onpointerdown=function(e){ drawing=true; let p=pos(e); ctx.beginPath(); ctx.moveTo(p[0],p[1]); };
+cv.onpointermove=function(e){ if(!drawing) return; let p=pos(e); ctx.strokeStyle=penColor; ctx.lineTo(p[0],p[1]); ctx.stroke(); };
+cv.onpointerup=function(){ drawing=false; };
+function askBoard(){
+  let boardData=cv.toDataURL('image/png').split(',')[1];
+  closeBoard();
+  let d=add('','me');
+  d.innerHTML='<img src="data:image/png;base64,'+boardData+'">';
+  let part={inlineData:{mimeType:'image/png'}};
+  part.inlineData.data=boardData;
+  ask([{text:'Board pe jo likha ya banaya hai use padh ke samjha do, galti ho to sudharo'}, part]);
+}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+</html>
