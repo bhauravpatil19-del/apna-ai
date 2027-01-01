@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="hi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apna AI Krish - Free AI Dost aur Teacher</title>
+<meta name="description" content="Apna AI Krish - Class 10, 12, NEET, JEE, UPSC ke liye free AI dost aur teacher. Sawal puchho, photo bhejo, asaan bhasha me jawab pao.">
+<style>
+body{font-family:sans-serif;margin:0;height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#ff7a18,#ff2e7e)}
+header{padding:14px;color:#fff;display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;background:#fff;color:#ff2e7e;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-style:italic}
+h1{margin:0;font-size:26px}header p{margin:2px 0;font-style:italic;font-size:13px}
+.bar{display:flex;gap:8px;padding:0 12px}select{flex:1;padding:10px;border:0;border-radius:12px}
+#chat{flex:1;overflow:auto;padding:12px}.msg{max-width:85%;padding:11px 14px;margin:8px 0;border-radius:18px;background:#fff;white-space:pre-wrap;line-height:1.5}
+.me{background:#ffe3ec;margin-left:auto}.msg img{max-width:100%;border-radius:10px}
+footer{display:flex;gap:7px;padding:10px}input{flex:1;padding:13px;border:0;border-radius:25px;font-size:16px;min-width:0}
+button{border:0;border-radius:50%;width:48px;height:48px;font-size:18px;background:#fff;flex-shrink:0}
+.send{background:#fff;color:#ff2e7e;font-weight:bold}
+</style></head><body>
+<header><div class="logo">A</div><div><h1>Apna AI</h1><p>Jaha atko, waha Apna AI</p></div></header>
+<div class="bar">
+<select id="cls"><option>Normal dost</option><option>Class 10</option><option>Class 12</option><option>NEET</option><option>JEE</option><option>UPSC</option><option>B Pharmacy</option></select>
+<select id="lang"><option>Hinglish</option><option>Hindi</option><option>Marathi</option><option>English</option></select>
+</div>
+<div id="chat"><div class="msg">Namaste dost! Kuch bhi puchho, photo bhi bhej sakte ho.</div></div>
+<footer>
+<button onclick="photo.click()">📸</button>
+<input type="file" id="photo" accept="image/*" hidden>
+<input id="box" placeholder="Kuch bhi poochho...">
+<button class="send" onclick="send()">➤</button>
+</footer>
+<script>
+let KEY="";
+try{KEY=(localStorage.getItem("k")||"").trim();}catch(e){}
+if(!KEY){KEY=(prompt("Apni Gemini API key paste karo")||"").trim();try{localStorage.setItem("k",KEY);}catch(e){}}
+let hist=[],img=null,typ=null;
+const MODELS=["gemini-3.1-flash-lite","gemini-3.6-flash"];
+photo.onchange=e=>{let f=e.target.files[0];if(!f)return;typ=f.type;let r=new FileReader();
+r.onload=()=>{img=r.result.split(",")[1];add("me").innerHTML="<img src='"+r.result+"'>";send(1);};r.readAsDataURL(f);};
+function add(c){let d=document.createElement("div");d.className="msg "+c;chat.appendChild(d);d.scrollIntoView();return d;}
+async function send(ph){
+let t=box.value.trim();if(ph)t=t||"Is photo ka sawal hal karo";if(!t)return;box.value="";
+if(!ph)add("me").textContent=t;
+let parts=[{text:t}];
+if(img)parts.push({inline_data:{mime_type:typ,data:[STRIPPED]
+img=null;hist.push({role:"user",parts});
+let wait=add("");wait.textContent="Soch raha hu...";
+let sys="Tu Apna AI hai, Krish Patil ne banaya hai. Dost aur teacher dono hai. Class/exam: "+cls.value+". Jawab is bhasha me de: "+lang.value+". Asaan me line-line samjha, example de.";
+for(let m of MODELS){
+try{
+let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",
+{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":KEY},
+body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents:hist})});
+let data=await res.json();
+if(data.candidates){let ans=data.candidates[0].content.parts.map(p=>p.text||"").join("");
+wait.textContent=ans;hist.push({role:"model",parts:[{text:ans}]});return;}
+wait.textContent="Gadbad: "+((data.error||{}).message||"jawab nahi aya");
+}catch(e){wait.textContent="Gadbad: "+e.message;}
+}
+}
+box.onkeydown=e=>{if(e.key=="Enter")send();};
+</script></body></html>
