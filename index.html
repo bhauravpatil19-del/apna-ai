@@ -1,76 +1,106 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Areeb AI</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b0b0f">
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<title>Apna AI</title><link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#0b0b0f;color:#fff;height:100dvh;display:flex;flex-direction:column}
-header{text-align:center;padding:28px 16px 10px}.logo{width:74px;height:74px;margin:auto;border:2px solid #d4af37;border-radius:22px;display:grid;place-items:center;font-size:42px;color:#d4af37;font-weight:700}
-h1{margin:12px 0 4px;font-size:30px}header p{margin:0;color:#aaa}
-#chat{flex:1;overflow:auto;padding:16px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.card{background:#17171f;border:1px solid #2a2a35;border-radius:18px;padding:18px;cursor:pointer}.card b{display:block;margin-bottom:6px}.card span{color:#aaa;font-size:14px}
-.msg{max-width:88%;padding:12px 14px;border-radius:18px;margin:10px 0;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.me{background:#d4af37;color:#111;margin-left:auto}.ai{background:#17171f;border:1px solid #2a2a35}
-.msg img{max-width:100%;border-radius:12px}
-.dots{display:flex;gap:5px;width:max-content}.dots i{width:8px;height:8px;border-radius:50%;background:#d4af37;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
-footer{display:flex;gap:8px;padding:12px;background:#0b0b0f}button{border:0;border-radius:50%;width:46px;height:46px;font-size:20px;background:#1d1d27;color:#fff;flex:none}
-#send{background:#d4af37;color:#111}#board.on{background:#d4af37;color:#111}
-input{flex:1;min-width:0;border:1px solid #2a2a35;background:#17171f;color:#fff;border-radius:24px;padding:0 16px;font-size:16px}
-</style>
-</head>
-<body>
-<header><div class="logo">A</div><h1>Areeb AI</h1><p>Photo bhejo, sawal pucho, board pe samjho</p></header>
-<main id="chat">
-<div class="cards">
-<div class="card" onclick="cam.click()"><b>📷 Photo se sawal</b><span>Camera se photo lo, wahi sawal hal hoga</span></div>
-<div class="card" onclick="toggleBoard()"><b>🧑‍🏫 Board mode</b><span>Likh-likh ke awaz me samjhayega</span></div>
-</div>
-</main>
-<footer>
-<button onclick="cam.click()">📷</button>
-<button id="board" onclick="toggleBoard()">🧑‍🏫</button>
-<input id="q" placeholder="Sawal likho...">
-<button id="send" onclick="ask()">➤</button>
-</footer>
-<input id="cam" type="file" accept="image/*" capture="environment" hidden>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#ff7a00,#ff2e63);color:#111}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px 8px;color:#fff}
+.logo{width:58px;height:58px;background:#fff;border-radius:16px;display:grid;place-items:center;font-size:34px;font-weight:800;font-style:italic;color:#ff2e63}
+h1{margin:0;font-size:30px}.tag{font-style:italic;font-size:15px}.by{font-size:14px;opacity:.95}
+.avatar{margin-left:auto;width:58px;height:58px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;color:#ff2e63}
+.row{display:flex;gap:10px;padding:8px 14px}
+select{flex:1;padding:13px;border:0;border-radius:14px;background:#eee;font-size:16px}
+#chat{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:16px 18px;border-radius:22px;font-size:18px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.ai{background:#fff;align-self:flex-start}.me{background:#ffe3ec;align-self:flex-end}
+.msg img,.msg video{max-width:100%;border-radius:14px}
+.typing{display:flex;align-items:center;gap:8px;font-size:20px}
+.dot{width:18px;height:18px;border-radius:50%;background:#ff2e63;animation:b 1s infinite}
+.dot:nth-child(3){animation-delay:.15s}.dot:nth-child(4){animation-delay:.3s}
+@keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
+.btns{display:flex;gap:10px;padding:6px 14px}
+.btns button{flex:1;padding:15px 4px;border:0;border-radius:16px;background:#fff;font-size:17px}
+.bar{display:flex;gap:8px;padding:8px 12px 14px;align-items:center}
+.round{width:56px;height:56px;flex:0 0 56px;border:0;border-radius:50%;background:#fff;font-size:24px}
+#inp{flex:1;min-width:0;padding:16px;border:0;border-radius:28px;font-size:17px}
+#send{color:#ff2e63}
+#board{display:none;position:fixed;inset:0;background:#123524;z-index:9;flex-direction:column}
+#boardTop{display:flex;gap:8px;padding:12px}
+#boardTop button{flex:1;padding:13px;border:0;border-radius:14px;font-size:16px;background:#fff}
+canvas{flex:1;touch-action:none}
+</style></head><body>
+<header><div class="logo">A</div><div><h1>Apna AI</h1>
+<div class="tag">Jaha atko, waha Apna AI</div><div class="by">by Krish Patil</div></div>
+<div class="avatar">K</div></header>
+<div class="row">
+<select id="mode"><option>Normal dost</option><option>Teacher</option><option>Exam guru</option><option>Funny dost</option></select>
+<select id="lang"><option>Hinglish</option><option>Hindi</option><option>English</option></select></div>
+<div id="chat"><div class="msg ai">Namaste Krish patil! Padhai ho ya dil ki baat, kuch bhi puchho. Photo ya chhota video bhi bhej sakte ho, bol ke bhi puchh sakte ho 🎤</div></div>
+<div class="btns">
+<button onclick="quick('Mera test le, ek ek sawal puchh')">📝 Test</button>
+<button onclick="quick('Is topic ke short notes bana de: ')">📒 Notes</button>
+<button onclick="openBoard()">🖍️ Board</button>
+<button onclick="saaf()">🗑️ Saaf</button></div>
+<div class="bar">
+<button class="round" onclick="document.getElementById('photo').click()">📸</button>
+<button class="round" onclick="document.getElementById('video').click()">🎬</button>
+<input id="inp" placeholder="Kuch bhi poochho.">
+<button class="round" onclick="mic()">🎤</button>
+<button class="round" id="send" onclick="send()">➤</button></div>
+<input type="file" id="photo" accept="image/*" hidden>
+<input type="file" id="video" accept="video/*" hidden>
+<div id="board"><div id="boardTop">
+<button onclick="penColor='#ffffff'">⚪ Safed</button>
+<button onclick="penColor='#ffe600'">🟡 Peela</button>
+<button onclick="clearBoard()">🧽 Saaf</button>
+<button onclick="askBoard()">🤖 AI se puchho</button>
+<button onclick="closeBoard()">✖ Band</button></div>
+<canvas id="cv"></canvas></div>
 <script>
-const API_KEY="AQ.Ab8RN6IpI2DM5d-d8TXlrrkTM1F8cMr204C15TL7faViIXXv8w";
-let boardMode=false,imageData=null;
-const chat=document.getElementById('chat'),q=document.getElementById('q'),cam=document.getElementById('cam');
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-function toggleBoard(){boardMode=!boardMode;document.getElementById('board').classList.toggle('on',boardMode);add(boardMode?'Board mode chalu. Ab jawab board pe likh-likh ke awaz me samjhaunga.':'Board mode band.','ai')}
+const KEY="AQ.Ab8RN6IpI2DM5d-d8TXlrrkTM1F8cMr204C15TL7faViIXXv8w";
+const chat=document.getElementById('chat'),inp=document.getElementById('inp');
+let history=[];
 function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-cam.onchange=()=>{let f=cam.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{imageData=r.result.split(',')[1];let d=add('','me');d.innerHTML='<img src="'+r.result+'">';ask(true)};r.readAsDataURL(f)};
-q.onkeydown=e=>{if(e.key==='Enter')ask()};
-async function ask(fromPhoto){
- let text=q.value.trim();if(!fromPhoto&&!text)return;
- if(text)add(text,'me');q.value='';
- let wait=add('','ai');wait.innerHTML='<div class="dots"><i></i><i></i><i></i></div>';
- let prompt=(boardMode?'Teacher ki tarah board par step by step samjhao. Har step alag line me likho. ':'')+'Photo me jo sawal dikh raha hai sirf wahi sawal pehle likho, fir usi ko hal karo. Dusra sawal mat banao. Formula LaTeX me $...$ ke andar likho taaki asli formula dikhe. Jawab asaan Hindi me do. User ka sawal: '+(text||'Photo wala sawal hal karo');
- let parts=[{text:prompt}];
- if(imageData)parts.push({inline_data:{mime_type:'image/jpeg',data:imageData}});
- try{
-  let res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}]})});
-  let j=await res.json();
-  let ans=(j.candidates&&j.candidates[0]&&j.candidates[0].content.parts.map(x=>x.text||'').join(''))||'Jawab nahi aaya, API key check karo.';
-  wait.remove();imageData=null;
-  if(boardMode)boardShow(ans);else{let d=add(ans,'ai');MathJax.typesetPromise([d])}
- }catch(e){wait.textContent='Net ya API key me dikkat hai.'}
-}
-async function boardShow(ans){
- let d=add('','ai');let lines=ans.split('\n').filter(x=>x.trim());
- for(let line of lines){
-  d.textContent+=(d.textContent?'\n':'')+line;
-  MathJax.typesetPromise([d]);chat.scrollTop=chat.scrollHeight;
-  let clean=line.replace(/[$#*\\{}]/g,'');
-  await new Promise(r=>{let u=new SpeechSynthesisUtterance(clean);u.lang='hi-IN';u.onend=r;u.onerror=r;speechSynthesis.speak(u)});
- }
-}
-</script>
-</body>
-</html>
+function quick(t){inp.value=t;inp.focus()}
+function saaf(){chat.innerHTML='';history=[];add('Chat saaf ho gayi. Kuch bhi puchho 😊','ai')}
+async function ask(parts){
+let t=add('','ai');t.innerHTML='<span class="typing">Soch raha hu<span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
+let sys='Tu Apna AI hai, Krish Patil ka dost. Mode: '+document.getElementById('mode').value+'. Bhasha: '+document.getElementById('lang').value+' me jawab de. Aasan shabdo me samjha.';
+history.push({role:'user',parts});
+try{
+let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:history})});
+let j=await r.json();
+let ans=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||('Galti: '+(j.error?.message||'jawab nahi aaya'));
+t.textContent=ans;history.push({role:'model',parts:[{text:ans}]});
+}catch(e){t.textContent='Net ki dikkat hai, fir try kar.'}
+chat.scrollTop=chat.scrollHeight}
+function send(){let v=inp.value.trim();if(!v)return;add(v,'me');inp.value='';ask([{text:v}])}
+inp.addEventListener('keydown',e=>{if(e.key=='Enter')send()});
+function fileSend(input,kind){
+let f=input.files[0];if(!f)return;
+if(f.size>15*1024*1024){add('File bahut badi hai, chhoti bhejo.','ai');return}
+let d=add('','me');let url=URL.createObjectURL(f);
+d.innerHTML=kind=='image'?'<img src="'+url+'">':'<video src="'+url+'" controls></video>';
+let rd=new FileReader();
+rd.onload=()=>ask([{text:'Ise dekh ke samjha do'},{inlineData:{mimeType:f.type,data:rd.result.split(',')[1]}}]);
+rd.readAsDataURL(f);input.value=''}
+document.getElementById('photo').onchange=e=>fileSend(e.target,'image');
+document.getElementById('video').onchange=e=>fileSend(e.target,'video');
+function mic(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){add('Is browser me bolne wala feature nahi hai.','ai');return}
+let r=new R();r.lang='hi-IN';r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};r.start()}
+let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),drawing=false,penColor='#ffffff';
+function openBoard(){let b=document.getElementById('board');b.style.display='flex';
+cv.width=cv.clientWidth;cv.height=cv.clientHeight;ctx.fillStyle='#123524';ctx.fillRect(0,0,cv.width,cv.height);
+ctx.lineCap='round';ctx.lineWidth=5}
+function closeBoard(){document.getElementById('board').style.display='none'}
+function clearBoard(){ctx.fillStyle='#123524';ctx.fillRect(0,0,cv.width,cv.height)}
+function pos(e){let r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.onpointerdown=e=>{drawing=true;let[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};
+cv.onpointermove=e=>{if(!drawing)return;let[x,y]=pos(e);ctx.strokeStyle=penColor;ctx.lineTo(x,y);ctx.stroke()};
+cv.onpointerup=()=>drawing=false;
+function askBoard(){let data=cv.toDataURL('image/png').split(',')[1];closeBoard();
+let d=add('','me');d.innerHTML='<img src="data:image/png;base64,'+data+'">';
+ask([{text:'Board pe jo likha ya banaya hai use padh ke samjha do, galti ho to sudharo'},{inlineData:{mimeType:'image/png',data}}])}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
